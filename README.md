@@ -142,7 +142,7 @@ src/
   ChatterFix.App/           Tray application (WinForms)
   ChatterFix.Cli/           Diagnostics and measurement tool
 tests/
-  ChatterFix.Tests/         57 tests, including a 20,000-step balance invariant
+  ChatterFix.Tests/         62 tests, including a 20,000-step balance invariant
 ```
 
 ## Pitfalls

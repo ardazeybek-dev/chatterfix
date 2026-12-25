@@ -35,6 +35,19 @@ public static class InputInjector
         bool down = kind == MouseEventKind.Down;
         mouseData = 0;
 
+        // SendInput names the physical button, the hook reports the one Windows made of it.
+        // For someone who swapped the two, sending "left" would release the right button
+        // and leave the left one held down.
+        if (NativeMethods.GetSystemMetrics(NativeMethods.SM_SWAPBUTTON) != 0)
+        {
+            button = button switch
+            {
+                MouseButton.Left => MouseButton.Right,
+                MouseButton.Right => MouseButton.Left,
+                _ => button,
+            };
+        }
+
         switch (button)
         {
             case MouseButton.Left:

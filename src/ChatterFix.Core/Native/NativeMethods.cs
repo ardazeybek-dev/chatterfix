@@ -155,6 +155,12 @@ internal static class NativeMethods
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static extern bool PostThreadMessageW(uint idThread, uint msg, IntPtr wParam, IntPtr lParam);
 
+    /// <summary>Non-zero when the primary and secondary mouse buttons are swapped.</summary>
+    internal const int SM_SWAPBUTTON = 23;
+
+    [DllImport("user32.dll")]
+    internal static extern int GetSystemMetrics(int nIndex);
+
     [DllImport("user32.dll", SetLastError = true)]
     internal static extern uint SendInput(uint cInputs, [In] INPUT[] pInputs, int cbSize);
 
